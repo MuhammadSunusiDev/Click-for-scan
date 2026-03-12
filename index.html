@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Security Scan</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+background:#1f1f1f;
+padding:40px;
+border-radius:15px;
+max-width:500px;
+box-shadow:0 10px 40px rgba(0,0,0,0.8);
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#ff3333;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#cc0000;
+}
+
+#scanText{
+display:none;
+font-size:24px;
+color:#00ff9d;
+margin-top:20px;
+}
+
+#bar{
+display:none;
+width:100%;
+height:20px;
+background:#333;
+border-radius:10px;
+margin-top:15px;
+overflow:hidden;
+}
+
+#progress{
+height:100%;
+width:0%;
+background:#00ff9d;
+}
+
+#countdown{
+display:none;
+font-size:60px;
+color:yellow;
+margin-top:20px;
+}
+
+#prank{
+display:none;
+font-size:32px;
+margin-top:25px;
+color:#00ff9d;
+}
+
+.emoji{
+position:absolute;
+font-size:35px;
+animation:explode 3s forwards;
+}
+
+@keyframes explode{
+0%{transform:translate(0,0);}
+100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+@keyframes shake{
+0%{transform:translate(0,0);}
+25%{transform:translate(-6px,6px);}
+50%{transform:translate(6px,-6px);}
+75%{transform:translate(-6px,-6px);}
+100%{transform:translate(0,0);}
+}
+
+.shake{
+animation:shake 0.3s infinite;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Security Verification</h1>
+
+<p>Click the button below to start verification.</p>
+
+<button onclick="startPrank()">Click for Scan</button>
+
+<div id="scanText">
+📸 Camera Activated <br>
+Scanning Face...
+</div>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+<div id="countdown">5</div>
+
+<div id="prank">
+😂 RELAX BRO! YOU JUST GOT PRANKED 😂 <br><br>
+Send me 20 😂 if you laughed!
+</div>
+
+</div>
+
+<script>
+
+function startPrank(){
+
+// Show fake camera scan + progress bar
+document.getElementById("scanText").style.display="block";
+document.getElementById("bar").style.display="block";
+document.body.classList.add("shake");
+
+// Play beep sound
+let beep = new Audio("https://www.soundjay.com/button/beep-07.wav");
+beep.play();
+
+// Animate progress bar
+let progress=0;
+let interval=setInterval(function(){
+progress+=5;
+document.getElementById("progress").style.width=progress+"%";
+
+if(progress>=100){
+clearInterval(interval);
+
+// Hide scan, start countdown
+document.getElementById("scanText").style.display="none";
+document.getElementById("bar").style.display="none";
+document.getElementById("countdown").style.display="block";
+
+let count=5;
+let timer=setInterval(function(){
+count--;
+document.getElementById("countdown").innerHTML=count;
+
+if(count<=0){
+clearInterval(timer);
+
+// Hide countdown, show final prank message
+document.getElementById("countdown").style.display="none";
+document.getElementById("prank").style.display="block";
+document.body.classList.remove("shake");
+
+// Exploding emojis
+for(let i=0;i<120;i++){
+let emoji=document.createElement("div");
+emoji.innerHTML="😂";
+emoji.className="emoji";
+let x=(Math.random()*800-400)+"px";
+let y=(Math.random()*600-300)+"px";
+emoji.style.setProperty('--x',x);
+emoji.style.setProperty('--y',y);
+emoji.style.left="50%";
+emoji.style.top="50%";
+document.body.appendChild(emoji);
+setTimeout(()=>emoji.remove(),3000);
+}
+
+}
+
+},1000);
+
+}
+
+},150);
+
+}
+
+</script>
+
+</body>
+</html>
